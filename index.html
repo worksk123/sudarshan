@@ -286,7 +286,7 @@
     const pageOpenedAt = Date.now();
 
     let pageViewTracked = false;
-    let subscribeTracked = false;
+    let leadTracked = false;
     let navigationStarted = false;
     let humanInteractionDetected = false;
 
@@ -600,20 +600,20 @@
 
 
         /* ==========================
-           META SUBSCRIBE EVENT
+           META lead EVENT
         ========================== */
 
         if (
 
             isQualifiedClick &&
 
-            !subscribeTracked &&
+            !leadTracked &&
 
             typeof window.fbq === 'function'
 
         ) {
 
-            fbq('track', 'Subscribe', {
+            fbq('track', 'lead', {
 
                 value: 0,
 
@@ -629,7 +629,7 @@
             });
 
 
-            subscribeTracked = true;
+            leadTracked = true;
         }
 
 
